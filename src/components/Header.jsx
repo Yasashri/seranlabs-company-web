@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import logoImg from '../assets/logo.png';
 
 export default function Header() {
@@ -78,27 +79,48 @@ export default function Header() {
         </button>
 
         {/* Mobile Nav Drawer */}
-        <nav className={`mobile-nav-drawer ${isMobileMenuOpen ? 'open' : ''}`}>
-          {navItems.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className={activeSection === item.id ? 'active' : ''}
-              onClick={() => {
-                setIsMobileMenuOpen(false);
-                setActiveSection(item.id);
-              }}
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.nav 
+              initial={{ opacity: 0, y: -15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+              className="mobile-nav-drawer"
             >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+              {navItems.map((item, index) => (
+                <motion.a
+                  key={item.label}
+                  href={item.href}
+                  className={activeSection === item.id ? 'active' : ''}
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setActiveSection(item.id);
+                  }}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.05, duration: 0.2 }}
+                >
+                  {item.label}
+                </motion.a>
+              ))}
+            </motion.nav>
+          )}
+        </AnimatePresence>
 
         {/* Overlay */}
-        <div
-          className={`mobile-overlay ${isMobileMenuOpen ? 'open' : ''}`}
-          onClick={() => setIsMobileMenuOpen(false)}
-        ></div>
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="mobile-overlay"
+              onClick={() => setIsMobileMenuOpen(false)}
+            ></motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </header>
   );

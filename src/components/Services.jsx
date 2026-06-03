@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import {
   Code,
   Brain,
@@ -59,11 +60,39 @@ export default function Services() {
     },
   ];
 
+  const headerVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: 'easeOut' }
+    }
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 40 },
+    visible: (index) => ({
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.5,
+        ease: 'easeOut',
+        delay: index * 0.05
+      }
+    })
+  };
+
   return (
     <section id='services' className='services-section'>
       <div className='container'>
         {/* Section Header */}
-        <div className='services-header'>
+        <motion.div 
+          className='services-header'
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-50px' }}
+          variants={headerVariants}
+        >
           <div>
             <span className='section-subtitle'>What We Do</span>
             <h2 className='section-title'>Services That Power Your Business</h2>
@@ -75,16 +104,25 @@ export default function Services() {
               visual aesthetics, and robust functionality.
             </p>
           </div>
-        </div>
+        </motion.div>
 
         {/* Services Grid */}
         <div className='services-grid'>
           {servicesList.map((service, index) => (
-            <div key={index} className='service-card'>
+            <motion.div 
+              key={index} 
+              className='service-card'
+              custom={index}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: '-50px' }}
+              variants={cardVariants}
+              whileHover={{ y: -8, transition: { duration: 0.2 } }}
+            >
               <div className='card-icon'>{service.icon}</div>
               <h4>{service.title}</h4>
               <p>{service.description}</p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

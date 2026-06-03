@@ -1,35 +1,95 @@
-import React from 'react';
+import { motion } from 'framer-motion';
 import { ArrowRight, Mail, Phone, MapPin, Code, Cpu, Globe } from 'lucide-react';
 
 export default function Hero() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.1
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+    }
+  };
+
+  const laptopVariants = {
+    hidden: { opacity: 0, scale: 0.85, y: 40 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      transition: {
+        type: 'spring',
+        stiffness: 70,
+        damping: 15,
+        delay: 0.3
+      }
+    }
+  };
+
+  const badgeVariants = (delay) => ({
+    hidden: { opacity: 0, scale: 0.8, y: 20 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      transition: {
+        type: 'spring',
+        stiffness: 90,
+        damping: 12,
+        delay: delay
+      }
+    }
+  });
+
   return (
     <section id="home" className="hero-section">
       <div className="container grid-container">
         {/* Left Side: Content */}
-        <div className="hero-content">
-          <h1 className="hero-headline">
+        <motion.div 
+          className="hero-content"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          <motion.h1 className="hero-headline" variants={itemVariants}>
             Build a bold <br />
             <span>digital presence.</span>
-          </h1>
+          </motion.h1>
           
-          <p className="hero-description">
+          <motion.p className="hero-description" variants={itemVariants}>
             We craft high-performing websites, integrate AI-powered solutions, and build digital experiences that help your business grow faster and smarter.
-          </p>
+          </motion.p>
           
-          <div className="hero-actions">
+          <motion.div className="hero-actions" variants={itemVariants}>
             <a href="#packages" className="btn-primary">
               View Packages <ArrowRight size={18} />
             </a>
             <a href="#packages" className="btn-secondary">
               Request Custom Quote <ArrowRight size={18} />
             </a>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Right Side: Laptop and Graphics */}
         <div className="hero-visual">
           {/* Main Laptop Element */}
-          <div className="laptop-mockup">
+          <motion.div 
+            className="laptop-mockup"
+            variants={laptopVariants}
+            initial="hidden"
+            animate="visible"
+          >
             <div className="laptop-screen">
               <div className="screen-inner">
                 {/* Simulated IDE / Analytics */}
@@ -51,10 +111,16 @@ export default function Hero() {
               </div>
             </div>
             <div className="laptop-keyboard"></div>
-          </div>
+          </motion.div>
 
           {/* Floating Badges */}
-          <div className="floating-badge badge-1">
+          <motion.div 
+            className="floating-badge badge-1"
+            variants={badgeVariants(0.6)}
+            initial="hidden"
+            animate="visible"
+            whileHover={{ y: -5, scale: 1.05 }}
+          >
             <div className="badge-icon">
               <Code size={16} />
             </div>
@@ -62,9 +128,15 @@ export default function Hero() {
               <h5>Development</h5>
               <p>React + SCSS</p>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="floating-badge badge-2">
+          <motion.div 
+            className="floating-badge badge-2"
+            variants={badgeVariants(0.8)}
+            initial="hidden"
+            animate="visible"
+            whileHover={{ y: -5, scale: 1.05 }}
+          >
             <div className="badge-icon">
               <Cpu size={16} />
             </div>
@@ -72,9 +144,15 @@ export default function Hero() {
               <h5>AI Core</h5>
               <p>Smart Features</p>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="floating-badge badge-3">
+          <motion.div 
+            className="floating-badge badge-3"
+            variants={badgeVariants(1.0)}
+            initial="hidden"
+            animate="visible"
+            whileHover={{ y: -5, scale: 1.05 }}
+          >
             <div className="badge-icon">
               <Globe size={16} />
             </div>
@@ -82,11 +160,16 @@ export default function Hero() {
               <h5>SEO Ready</h5>
               <p>Top Rankings</p>
             </div>
-          </div>
+          </motion.div>
         </div>
 
-        {/* Repositioned Stats Bar */}
-        <div className="hero-stats-bar">
+        {/* Stats Bar */}
+        <motion.div 
+          className="hero-stats-bar"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.9, duration: 0.6, ease: 'easeOut' }}
+        >
           <div className="stat-item">
             <Mail size={16} />
             <a href="mailto:seranlabssl@gmail.com">seranlabssl@gmail.com</a>
@@ -99,7 +182,7 @@ export default function Hero() {
             <MapPin size={16} />
             <span>Based in Sri Lanka</span>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Decorative angled background transition */}

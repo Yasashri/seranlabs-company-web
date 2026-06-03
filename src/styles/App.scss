@@ -180,7 +180,6 @@
     }
   }
 
-  // Mobile Menu Dropdown Card (Floating directly under the header over the UI)
   .mobile-nav-drawer {
     position: absolute;
     top: 100%;
@@ -196,18 +195,6 @@
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
-    
-    // Smooth dropdown animation
-    opacity: 0;
-    transform: translateY(-10px);
-    visibility: hidden;
-    transition: opacity $transition-normal, transform $transition-normal, visibility $transition-normal;
-
-    &.open {
-      opacity: 1;
-      transform: translateY(0);
-      visibility: visible;
-    }
 
     a {
       font-size: 1.1rem;
@@ -238,11 +225,6 @@
     background: rgba(0, 0, 0, 0.4);
     backdrop-filter: blur(2px);
     z-index: 998;
-    display: none;
-
-    &.open {
-      display: block;
-    }
   }
 }
 

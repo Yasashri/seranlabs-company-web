@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Check, Rocket, Award, Compass, Mail } from 'lucide-react';
 
 export default function Packages() {
@@ -69,7 +70,7 @@ ${formData.message || 'No additional message.'}`;
   const plans = [
     {
       name: 'Starter',
-      price: 'LKR 35,000',
+      price: 'LKR 30,000',
       icon: <Compass size={24} />,
       features: ['Up to 5 Pages Website', 'Responsive Design', 'Basic SEO Setup', '1-Month Free Support'],
       buttonText: 'Get Started',
@@ -77,35 +78,83 @@ ${formData.message || 'No additional message.'}`;
     },
     {
       name: 'Growth',
-      price: 'LKR 75,000',
+      price: 'LKR 60,000',
       icon: <Rocket size={24} />,
-      features: ['Up to 10 Pages Website', 'Advanced Features', 'Payment Integration', '1-Month Free Support'],
+      features: ['Up to 10 Pages Website', 'Advanced Features', 'Payment Integration','Domain & Hosting Support', '1-Month Free Support'],
       buttonText: 'Choose Growth',
       featured: true
     },
     {
       name: 'Custom Pro',
-      price: 'LKR 120,000+',
+      price: 'LKR 110,000+',
       icon: <Award size={24} />,
-      features: ['Custom Design & Features', 'AI & Automation', 'Priority Support', '1-Month Free Support'],
+      features: ['Custom Design & Features', 'AI & Automation', 'Priority Support','Domain & Hosting Support', '3-Months Free Support'],
       buttonText: 'Contact Us',
       featured: false
     }
   ];
+
+  const titleVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: 'easeOut' }
+    }
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 50, scale: 0.95 },
+    visible: (index) => ({
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        type: 'spring',
+        stiffness: 80,
+        damping: 15,
+        delay: index * 0.1
+      }
+    })
+  };
+
+  const formVariants = {
+    hidden: { opacity: 0, x: 40 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.6, ease: 'easeOut', delay: 0.2 }
+    }
+  };
 
   return (
     <section id="packages" className="packages-section">
       <div className="container grid-container">
         {/* Left: Pricing Plans */}
         <div className="pricing-area">
-          <div className="pricing-title-block">
+          <motion.div 
+            className="pricing-title-block"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-50px' }}
+            variants={titleVariants}
+          >
             <span className="section-subtitle">Choose Your Plan</span>
             <h2 className="section-title">Simple Packages, Real Value</h2>
-          </div>
+          </motion.div>
 
           <div className="plans-grid">
             {plans.map((plan, index) => (
-              <div key={index} className={`pricing-card ${plan.featured ? 'featured' : ''}`}>
+              <motion.div 
+                key={index} 
+                className={`pricing-card ${plan.featured ? 'featured' : ''}`}
+                custom={index}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: '-50px' }}
+                variants={cardVariants}
+                whileHover={{ y: -10, transition: { duration: 0.2 } }}
+              >
                 {plan.featured && <div className="popular-badge">Most Popular</div>}
                 
                 <div className="plan-header">
@@ -135,13 +184,20 @@ ${formData.message || 'No additional message.'}`;
                 >
                   {plan.buttonText}
                 </a>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
 
         {/* Right: Contact Form */}
-        <div id="contact-form" className="form-area">
+        <motion.div 
+          id="contact-form" 
+          className="form-area"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-50px' }}
+          variants={formVariants}
+        >
           <div className="form-header">
             <span className="section-subtitle">Let's Talk</span>
             <h3>Have a Project in Mind?</h3>
@@ -214,7 +270,7 @@ ${formData.message || 'No additional message.'}`;
               </button>
             </div>
           </form>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
