@@ -1,0 +1,101 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use "sass:color";
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+// Resets
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: $font-body;
+  background-color: $color-light-bg;
+  color: $color-text-dark-primary;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-heading;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color $transition-fast, background-color $transition-fast;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  outline: none;
+  transition: all $transition-fast;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  outline: none;
+}
+
+// Custom Scrollbar
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: $color-dark-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color.adjust($color-dark-bg, $lightness: 15%);
+  border-radius: 5px;
+  border: 2px solid $color-dark-bg;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: $color-accent-blue;
+}
+
+// Utility Layout Helpers
+.container {
+  @include container;
+}
+
+.text-gradient {
+  @include gradient-text;
+}
+
+// Responsive typography size adjustments
+@mixin typography-responsive {
+  h1 {
+    font-size: 2.5rem;
+    @include respond-to(md) { font-size: 3.5rem; }
+    @include respond-to(lg) { font-size: 4rem; }
+  }
+
+  h2 {
+    font-size: 2rem;
+    @include respond-to(md) { font-size: 2.5rem; }
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    @include respond-to(md) { font-size: 1.75rem; }
+  }
+}
+
+@include typography-responsive;
